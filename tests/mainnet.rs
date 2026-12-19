@@ -39,3 +39,19 @@ fn the_bundle_verifies() {
     let tx = hex::decode(v["txHex"].as_str().unwrap()).unwrap();
     zcash_delivery_proof::verify_bundle(&tx, Pool::Ironwood, &[]).unwrap();
 }
+
+/// NU8 activates on mainnet at block 3,685,000 (consensus branch 0x42e13092): a transaction there is read
+/// under Nu8, and the block before stays Nu7.
+#[test]
+fn nu8_activates_at_3_685_000() {
+    use zcash_protocol::consensus::{BlockHeight, BranchId, MainNetwork};
+    let at = BranchId::for_height(&MainNetwork, BlockHeight::from_u32(3_685_000));
+    assert_eq!(at, BranchId::Nu8);
+    assert_eq!(u32::from(at), 0x42e1_3092);
+    assert_eq!(BranchId::for_height(&MainNetwork, BlockHeight::from_u32(3_684_999)), BranchId::Nu7);
+    // a v6 header naming the NU8 branch is read under Nu8
+    let mut header = [0u8; 12];
+    header[..4].copy_from_slice(&(6u32 | 1 << 31).to_le_bytes());
+    header[8..].copy_from_slice(&0x42e1_3092u32.to_le_bytes());
+    assert_eq!(zcash_delivery_proof::header_branch(&header).unwrap(), BranchId::Nu8);
+}

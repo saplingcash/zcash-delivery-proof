@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0
+
+NU8.
+
+- Built on the NU8 crates: zcash_protocol 0.12, zcash_primitives 0.32, zcash_transparent 0.13,
+  zcash_address 0.15, zcash_script 0.7, orchard 0.17, sapling-crypto 0.10. Mainnet transactions at and
+  after block 3,685,000 (consensus branch `0x42e13092`) are read under NU8; NU8 transactions stay v6.
+- `verify_bundle` computes the shielded signature hash with the spent coins bound to the transaction's
+  own outpoints, as the new crates require; the hash and the result are unchanged.
+
+Breaking, for code written against 0.3.0: `wtxid` returns `Result<[u8; 64], Error>`, since the
+authorizing-data digest can now fail to compute (`Error::Transaction`).
+
 ## 0.2.0
 
 Sapling notes.

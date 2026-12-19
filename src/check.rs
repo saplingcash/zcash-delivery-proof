@@ -52,7 +52,7 @@ pub fn check(tx: &[u8], proof: &DeliveryProof) -> Result<Delivery, Error> {
         Pool::Sapling => check_sapling(&t, proof)?,
         Pool::Orchard | Pool::Ironwood => check_orchard_family(&t, proof)?,
     };
-    Ok(Delivery { txid: proof.txid, wtxid: wtxid(&t), pool: proof.pool, action: proof.action, receiver: proof.receiver, value: proof.value, memo })
+    Ok(Delivery { txid: proof.txid, wtxid: wtxid(&t)?, pool: proof.pool, action: proof.action, receiver: proof.receiver, value: proof.value, memo })
 }
 
 fn check_orchard_family(t: &Transaction, proof: &DeliveryProof) -> Result<[u8; 512], Error> {

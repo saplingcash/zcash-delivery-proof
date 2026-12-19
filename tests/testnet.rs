@@ -64,7 +64,7 @@ fn a_sapling_note_is_found_by_the_wallet_and_by_the_sender_and_checks_with_no_ke
     // the transaction's one input spends an output of the transaction given with it
     let t = zcash_delivery_proof::read_tx(&tx).unwrap();
     let prev = zcash_delivery_proof::read_tx(&hex::decode(v["spentTxHex"].as_str().unwrap()).unwrap()).unwrap();
-    assert_eq!(prev.txid().as_ref(), t.transparent_bundle().unwrap().vin[0].prevout().hash());
+    assert_eq!(prev.txid().as_ref(), t.transparent_bundle().unwrap().vin()[0].prevout().hash());
 }
 
 #[test]

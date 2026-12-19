@@ -39,10 +39,10 @@ fn real_bundles_verify_and_a_changed_one_does_not() {
     let t = read("testnet.json");
     let tx = hex::decode(t["txHex"].as_str().unwrap()).unwrap();
     let parsed = zcash_delivery_proof::read_tx(&tx).unwrap();
-    let prevout = parsed.transparent_bundle().unwrap().vin[0].prevout().clone();
+    let prevout = parsed.transparent_bundle().unwrap().vin()[0].prevout().clone();
     let prev = zcash_delivery_proof::read_tx(&hex::decode(t["spentTxHex"].as_str().unwrap()).unwrap()).unwrap();
     assert_eq!(prev.txid().as_ref(), prevout.hash());
-    let out = &prev.transparent_bundle().unwrap().vout[prevout.n() as usize];
+    let out = &prev.transparent_bundle().unwrap().vout()[prevout.n() as usize];
     let script: &zcash_transparent::address::Script = &out.script_pubkey().clone().into();
     verify_bundle(&tx, Pool::Ironwood, &[SpentCoin { value: u64::from(out.value()), script_pubkey: script.0 .0.clone() }]).unwrap();
 }

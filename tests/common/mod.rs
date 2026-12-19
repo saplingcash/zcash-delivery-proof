@@ -13,7 +13,7 @@ use zcash_protocol::consensus::{BlockHeight, NetworkType, NetworkUpgrade, Parame
 use zcash_protocol::memo::MemoBytes;
 use zcash_protocol::value::Zatoshis;
 use zcash_transparent::address::TransparentAddress;
-use zcash_transparent::builder::TransparentSigningSet;
+use zcash_transparent::builder::{NoPqKeys, TransparentSigningSet};
 use zcash_transparent::bundle::{OutPoint, TxOut};
 
 pub const PREFIX: &str = "sapling.cash/zdp/";
@@ -190,7 +190,7 @@ pub fn build(pool: zcash_delivery_proof::Pool, name: &str, sender: &str, payment
     let fee = u64::from(assemble(10_000).get_fee(&rule).unwrap());
     let paid: u64 = payments.iter().map(|p| p.value).sum();
     let rng = ChaCha20Rng::from_seed(label::<32>(&format!("{name}/rng")));
-    let result = assemble(coin_value - paid - fee).build(&signing, &[], &[], rng, &NoSapling, &PlaceholderSaplingOutputProof, &rule).expect("the test transaction builds");
+    let result = assemble(coin_value - paid - fee).build(&signing, &NoPqKeys, &[], &[], rng, &NoSapling, &PlaceholderSaplingOutputProof, &rule).expect("the test transaction builds");
     let mut bytes = Vec::new();
     result.transaction().write(&mut bytes).unwrap();
     bytes

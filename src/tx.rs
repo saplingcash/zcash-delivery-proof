@@ -48,9 +48,10 @@ pub(crate) fn sapling_outputs(t: &Transaction) -> &[sapling::bundle::OutputDescr
 
 /// The wtxid (ZIP 239): the txid then the authorizing-data digest, both in internal byte order. Unlike
 /// the txid it covers the signatures and proofs, so a node that shows it vouches for these exact bytes.
-pub fn wtxid(t: &Transaction) -> [u8; 64] {
+pub fn wtxid(t: &Transaction) -> Result<[u8; 64], Error> {
+    let auth = t.auth_commitment(&()).map_err(|e| Error::Transaction(format!("the authorizing-data digest cannot be computed: {e}")))?;
     let mut w = [0u8; 64];
     w[..32].copy_from_slice(t.txid().as_ref());
-    w[32..].copy_from_slice(t.auth_commitment().as_bytes());
-    w
+    w[32..].copy_from_slice(auth.as_bytes());
+    Ok(w)
 }

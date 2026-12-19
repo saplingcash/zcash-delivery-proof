@@ -1,6 +1,6 @@
 [package]
 name = "zcash-delivery-proof"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 rust-version = "1.85"
 license = "Apache-2.0"
@@ -20,11 +20,11 @@ name = "zcash_delivery_proof"
 verify-bundle = ["orchard/circuit", "dep:rand", "dep:rand_core", "dep:zcash_transparent", "dep:zcash_script"]
 
 [dependencies]
-zcash_primitives = { version = "0.31", default-features = false, features = ["std"] }
-zcash_protocol = "0.11"
-zcash_address = "0.14"
-orchard = { version = "0.16", default-features = false, features = ["std"] }
-sapling = { package = "sapling-crypto", version = "0.9", default-features = false }
+zcash_primitives = { version = "0.32.1", default-features = false, features = ["std"] }
+zcash_protocol = "0.12.1"
+zcash_address = "0.15.1"
+orchard = { version = "0.17", default-features = false, features = ["std"] }
+sapling = { package = "sapling-crypto", version = "0.10", default-features = false }
 zip32 = "0.3"
 zcash_note_encryption = "0.5"
 base64 = "0.22"
@@ -33,15 +33,15 @@ serde = { version = "1", features = ["derive"] }
 # verify-bundle only
 rand = { version = "0.10", default-features = false, features = ["sys_rng"], optional = true }
 rand_core = { version = "0.10", optional = true }
-zcash_transparent = { version = "0.11", optional = true }
-zcash_script = { version = "0.6", default-features = false, optional = true }
+zcash_transparent = { version = "0.13.1", optional = true }
+zcash_script = { version = "0.7.1", default-features = false, optional = true }
 
 [dev-dependencies]
 # building the test transactions (label-derived keys, a seeded RNG, real proofs)
-zcash_primitives = { version = "0.31", default-features = false, features = ["std", "circuits", "transparent-inputs"] }
-orchard = { version = "0.16", default-features = false, features = ["std", "circuit"] }
-zcash_transparent = { version = "0.11", features = ["transparent-inputs"] }
-sapling = { package = "sapling-crypto", version = "0.9", default-features = false, features = ["circuit"] }
+zcash_primitives = { version = "0.32.1", default-features = false, features = ["std", "circuits", "transparent-inputs"] }
+orchard = { version = "0.17", default-features = false, features = ["std", "circuit"] }
+zcash_transparent = { version = "0.13.1", features = ["transparent-inputs"] }
+sapling = { package = "sapling-crypto", version = "0.10", default-features = false, features = ["circuit"] }
 jubjub = "0.11"
 bls12_381 = "0.9"
 secp256k1 = "0.33"
